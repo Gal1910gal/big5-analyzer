@@ -29,7 +29,7 @@ export function useHistory() {
   const addEntry = useCallback((entry: Omit<HistoryEntry, "id" | "timestamp">) => {
     const newEntry: HistoryEntry = {
       ...entry,
-      id: crypto.randomUUID(),
+      id: (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36),
       timestamp: Date.now(),
     };
     setEntries(prev => {
