@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [],
     // Allow base64 data URLs (no external domains needed)
+    unoptimized: true,
   },
 };
 
