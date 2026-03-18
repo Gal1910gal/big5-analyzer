@@ -16,7 +16,11 @@ function loadHistory(): HistoryEntry[] {
 }
 
 function saveHistory(entries: HistoryEntry[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, MAX_ENTRIES)));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, MAX_ENTRIES)));
+  } catch {
+    // localStorage quota exceeded (common on iOS Safari) — fail silently
+  }
 }
 
 export function useHistory() {
@@ -49,7 +53,7 @@ export function useHistory() {
   }, []);
 
   const clearAll = useCallback(() => {
-    localStorage.removeItem(STORAGE_KEY);
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
     setEntries([]);
   }, []);
 
